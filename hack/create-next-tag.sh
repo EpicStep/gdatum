@@ -18,7 +18,7 @@ case "${BUMP_TYPE}" in
     ;;
 esac
 
-LATEST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "0.0.0")
+LATEST_TAG=$(git tag --sort=-v:refname | head -n 1 || echo "0.0.0");
 
 IFS='.' read -r MAJOR MINOR PATCH <<< "${LATEST_TAG#v}"
 
