@@ -39,7 +39,7 @@ func New(opts NewOpts) *Client {
 	}
 }
 
-// Servers returns ragemp servers.
+// Servers returns altv servers.
 func (c *Client) Servers(ctx context.Context) (Servers, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, serverListURL, nil)
 	if err != nil {
