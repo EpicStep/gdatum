@@ -101,14 +101,24 @@ sboms:
   - artifacts: archive
 
 signs:
-  - cmd: cosign
-    certificate: "${artifact}.pem"
+  - id: checksum
+    cmd: cosign
+    signature: "${artifact}.sigstore.json"
     output: true
     artifacts: checksum
     args:
       - sign-blob
-      - "--output-certificate=${certificate}"
-      - "--output-signature=${signature}"
+      - "--bundle=${signature}"
+      - "${artifact}"
+      - --yes
+  - id: sbom
+    cmd: cosign
+    signature: "${artifact}.sigstore.json"
+    output: true
+    artifacts: sbom
+    args:
+      - sign-blob
+      - "--bundle=${signature}"
       - "${artifact}"
       - --yes
 
