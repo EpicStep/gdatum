@@ -20,7 +20,7 @@ type Repository interface {
 }
 
 const (
-	serverStatisticsMaxTimeRangeDelta = time.Hour * 24 * 30 // 30 days
+	serverStatisticsMaxTimeRangeDelta = time.Hour * 24 * 60 // 60 days
 )
 
 var (
