@@ -1,4 +1,4 @@
-// Copyright 2025 Stepan Rabotkin.
+// Copyright 2026 Stepan Rabotkin.
 // SPDX-License-Identifier: Apache-2.0.
 
 package migrations
@@ -9,7 +9,7 @@ import (
 	"io/fs"
 
 	"github.com/ClickHouse/clickhouse-go/v2"
-	"github.com/pressly/goose/v3"
+	goose "github.com/pressly/goose/v3"
 )
 
 const (

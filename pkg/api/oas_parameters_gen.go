@@ -681,6 +681,7 @@ func decodeListServerSummariesParams(args [1]string, argsEscaped bool, r *http.R
 							MaxExclusive:  false,
 							MultipleOfSet: false,
 							MultipleOf:    0,
+							Pattern:       nil,
 						}).Validate(int64(value)); err != nil {
 							return errors.Wrap(err, "int")
 						}
@@ -751,6 +752,7 @@ func decodeListServerSummariesParams(args [1]string, argsEscaped bool, r *http.R
 							MaxExclusive:  false,
 							MultipleOfSet: false,
 							MultipleOf:    0,
+							Pattern:       nil,
 						}).Validate(int64(value)); err != nil {
 							return errors.Wrap(err, "int")
 						}

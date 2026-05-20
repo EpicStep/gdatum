@@ -1,4 +1,4 @@
-// Copyright 2025 Stepan Rabotkin.
+// Copyright 2026 Stepan Rabotkin.
 // SPDX-License-Identifier: Apache-2.0.
 
 package gdatum
@@ -11,3 +11,8 @@ import (
 //
 //go:embed migrations
 var MigrationsFS embed.FS
+
+// FrontendFS ...
+//
+//go:embed web/out
+var FrontendFS embed.FS

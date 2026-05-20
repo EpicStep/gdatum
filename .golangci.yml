@@ -1,7 +1,7 @@
 version: "2"
 
 run:
-  go: '1.25'
+  go: '1.26'
   timeout: 5m
   allow-parallel-runners: true
 
@@ -69,6 +69,11 @@ linters:
         - all
         - -ST1000
         - -ST1003
+  exclusions:
+    rules:
+      - path: '_test\.go'
+        linters:
+          - goconst
 
 formatters:
   enable:

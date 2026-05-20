@@ -1,4 +1,4 @@
-// Copyright 2025 Stepan Rabotkin.
+// Copyright 2026 Stepan Rabotkin.
 // SPDX-License-Identifier: Apache-2.0.
 
 package main
@@ -7,6 +7,7 @@ import (
 	"context"
 	"flag"
 	"fmt"
+	"net/http"
 	"os"
 	"os/signal"
 	"time"
@@ -21,6 +22,7 @@ import (
 	clickhouseAdapter "github.com/EpicStep/gdatum/internal/adapters/clickhouse"
 	"github.com/EpicStep/gdatum/internal/collector"
 	"github.com/EpicStep/gdatum/internal/config"
+	"github.com/EpicStep/gdatum/internal/frontend"
 	"github.com/EpicStep/gdatum/internal/handlers/admin"
 	apiHandler "github.com/EpicStep/gdatum/internal/handlers/api"
 	clickhouseRepository "github.com/EpicStep/gdatum/internal/infrastructure/repository/clickhouse"
@@ -80,17 +82,33 @@ func run(logger *zap.Logger) error {
 		return fmt.Errorf("openDB: %w", err)
 	}
 
+	defer func() {
+		if err = db.Close(); err != nil {
+			logger.Error("failed to close db", zap.Error(err))
+		}
+	}()
+
 	repo := clickhouseAdapter.New(clickhouseRepository.New(db))
 
 	statsHandler := collector.New(repo, metrics.NewCollectorMetrics(prometheus.DefaultRegisterer), logger)
 	statsCollectorWorker := worker.New("stats-collector", time.Hour, statsHandler.Handle, logger)
+
+	frontendHandler, err := frontend.Handler(gdatum.FrontendFS)
+	if err != nil {
+		return fmt.Errorf("frontend.Handler: %w", err)
+	}
 
 	apiServer, err := api.NewServer(apiHandler.New(repo))
 	if err != nil {
 		return fmt.Errorf("api.NewServer: %w", err)
 	}
 
-	publicServer := server.New(cfg.PublicListenAddress, apiServer, logger.With(zap.String("kind", "public")))
+	publicServerMux := http.NewServeMux()
+
+	publicServerMux.Handle("/", frontendHandler)
+	publicServerMux.Handle("/api/", http.StripPrefix("/api", apiServer))
+
+	publicServer := server.New(cfg.PublicListenAddress, publicServerMux, logger.With(zap.String("kind", "public")))
 	adminServer := server.New(cfg.AdminListenAddress, admin.Handler(), logger.With(zap.String("kind", "admin")))
 
 	eg, eCtx := errgroup.WithContext(ctx)

@@ -1,4 +1,4 @@
-// Copyright 2025 Stepan Rabotkin.
+// Copyright 2026 Stepan Rabotkin.
 // SPDX-License-Identifier: Apache-2.0.
 
 package collector
@@ -11,11 +11,9 @@ import (
 	"github.com/cenkalti/backoff/v5"
 	"go.uber.org/zap"
 
-	altvAdapter "github.com/EpicStep/gdatum/internal/adapters/altv"
 	magesticAdapter "github.com/EpicStep/gdatum/internal/adapters/magestic"
 	ragempAdapter "github.com/EpicStep/gdatum/internal/adapters/ragemp"
 	"github.com/EpicStep/gdatum/internal/domain"
-	altvClient "github.com/EpicStep/gdatum/internal/infrastructure/clients/altv"
 	magesticClient "github.com/EpicStep/gdatum/internal/infrastructure/clients/magestic"
 	ragempClient "github.com/EpicStep/gdatum/internal/infrastructure/clients/ragemp"
 	backoffUtils "github.com/EpicStep/gdatum/internal/utils/backoff"
@@ -44,7 +42,6 @@ func New(repo domain.Repository, metrics Metrics, logger *zap.Logger) *Handler {
 	}
 
 	ragemp := ragempAdapter.New(ragempClient.New(ragempClient.NewOpts{})) // TODO: make general client to egress
-	altv := altvAdapter.New(altvClient.New(altvClient.NewOpts{}))
 	magestic := magesticAdapter.New(magesticClient.New(magesticClient.NewOpts{}))
 
 	return &Handler{
@@ -52,10 +49,6 @@ func New(repo domain.Repository, metrics Metrics, logger *zap.Logger) *Handler {
 			{
 				Multiplayer: domain.MultiplayerRagemp,
 				Collect:     ragemp.Servers,
-			},
-			{
-				Multiplayer: domain.MultiplayerAltv,
-				Collect:     altv.Servers,
 			},
 			{
 				Multiplayer: domain.MultiplayerMagestic,
