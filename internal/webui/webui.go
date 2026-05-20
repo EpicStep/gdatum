@@ -43,7 +43,7 @@ func (c cleanURLsFS) Open(name string) (fs.File, error) {
 func OpenAPIHandler(spec []byte) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/yaml")
-		_, _ = w.Write(spec)
+		_, _ = w.Write(spec) //nolint:errcheck
 	})
 }
 
@@ -65,6 +65,6 @@ const docsHTML = `<!doctype html>
 func DocsHandler() http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		_, _ = io.WriteString(w, docsHTML)
+		_, _ = io.WriteString(w, docsHTML) //nolint:errcheck
 	})
 }
