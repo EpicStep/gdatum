@@ -15,7 +15,7 @@ var _ Handler = UnimplementedHandler{}
 
 // GetServer implements getServer operation.
 //
-// Get server by host.
+// Get a server by its host.
 //
 // GET /multiplayer/{multiplayerName}/server/{serverHost}
 func (UnimplementedHandler) GetServer(ctx context.Context, params GetServerParams) (r GetServerRes, _ error) {
@@ -24,7 +24,7 @@ func (UnimplementedHandler) GetServer(ctx context.Context, params GetServerParam
 
 // ListMultiplayerSummaries implements listMultiplayerSummaries operation.
 //
-// Get a summary of multiplayer platforms.
+// List player-count summaries for every multiplayer platform.
 //
 // GET /multiplayers/summaries
 func (UnimplementedHandler) ListMultiplayerSummaries(ctx context.Context, params ListMultiplayerSummariesParams) (r []MultiplayerSummary, _ error) {
@@ -33,7 +33,7 @@ func (UnimplementedHandler) ListMultiplayerSummaries(ctx context.Context, params
 
 // ListServerStatistics implements listServerStatistics operation.
 //
-// Get server statistics by host.
+// Get historical player-count statistics for a server.
 //
 // GET /multiplayer/{multiplayerName}/server/{serverHost}/statistics
 func (UnimplementedHandler) ListServerStatistics(ctx context.Context, params ListServerStatisticsParams) (r ListServerStatisticsRes, _ error) {

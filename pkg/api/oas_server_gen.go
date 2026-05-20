@@ -10,19 +10,19 @@ import (
 type Handler interface {
 	// GetServer implements getServer operation.
 	//
-	// Get server by host.
+	// Get a server by its host.
 	//
 	// GET /multiplayer/{multiplayerName}/server/{serverHost}
 	GetServer(ctx context.Context, params GetServerParams) (GetServerRes, error)
 	// ListMultiplayerSummaries implements listMultiplayerSummaries operation.
 	//
-	// Get a summary of multiplayer platforms.
+	// List player-count summaries for every multiplayer platform.
 	//
 	// GET /multiplayers/summaries
 	ListMultiplayerSummaries(ctx context.Context, params ListMultiplayerSummariesParams) ([]MultiplayerSummary, error)
 	// ListServerStatistics implements listServerStatistics operation.
 	//
-	// Get server statistics by host.
+	// Get historical player-count statistics for a server.
 	//
 	// GET /multiplayer/{multiplayerName}/server/{serverHost}/statistics
 	ListServerStatistics(ctx context.Context, params ListServerStatisticsParams) (ListServerStatisticsRes, error)

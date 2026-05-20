@@ -16,3 +16,8 @@ var MigrationsFS embed.FS
 //
 //go:embed web/out
 var FrontendFS embed.FS
+
+// OpenAPISpec ...
+//
+//go:embed api/spec.yaml
+var OpenAPISpec []byte

@@ -8,14 +8,21 @@ import (
 	"github.com/go-faster/errors"
 )
 
+// Detailed information about a single server.
 // Ref: #/components/schemas/DetailedServer
 type DetailedServer struct {
-	Name         string      `json:"name"`
-	URL          OptString   `json:"url"`
-	Gamemode     OptString   `json:"gamemode"`
-	Language     OptString   `json:"language"`
-	PlayersCount OptInt64    `json:"playersCount"`
-	CollectedAt  OptDateTime `json:"collectedAt"`
+	// Display name of the server.
+	Name string `json:"name"`
+	// Public URL advertised by the server, if any.
+	URL OptString `json:"url"`
+	// Game mode reported by the server.
+	Gamemode OptString `json:"gamemode"`
+	// Primary language reported by the server.
+	Language OptString `json:"language"`
+	// Number of players currently connected to the server.
+	PlayersCount OptInt64 `json:"playersCount"`
+	// Time at which this snapshot was collected.
+	CollectedAt OptDateTime `json:"collectedAt"`
 }
 
 // GetName returns the value of Name.
@@ -144,11 +151,13 @@ type ListServerSummariesOKApplicationJSON []ServerSummary
 
 func (*ListServerSummariesOKApplicationJSON) listServerSummariesRes() {}
 
+// Aggregate player activity for a single multiplayer platform.
 // Ref: #/components/schemas/MultiplayerSummary
 type MultiplayerSummary struct {
-	// Multiplayer platform name.
-	Name         string `json:"name"`
-	PlayersCount int64  `json:"playersCount"`
+	// Identifier of the multiplayer platform.
+	Name string `json:"name"`
+	// Total number of players currently connected across all servers on the platform.
+	PlayersCount int64 `json:"playersCount"`
 }
 
 // GetName returns the value of Name.
@@ -447,10 +456,13 @@ func (o OptString) Or(d string) string {
 	return d
 }
 
+// A single data point in a server's historical player-count series.
 // Ref: #/components/schemas/ServerStatisticPoint
 type ServerStatisticPoint struct {
-	CollectedAt  time.Time `json:"collectedAt"`
-	PlayersCount int32     `json:"playersCount"`
+	// Time at which this measurement was collected.
+	CollectedAt time.Time `json:"collectedAt"`
+	// Number of players connected to the server at `collectedAt`.
+	PlayersCount int32 `json:"playersCount"`
 }
 
 // GetCollectedAt returns the value of CollectedAt.
@@ -473,11 +485,15 @@ func (s *ServerStatisticPoint) SetPlayersCount(val int32) {
 	s.PlayersCount = val
 }
 
+// Lightweight representation of a server, suitable for list views.
 // Ref: #/components/schemas/ServerSummary
 type ServerSummary struct {
-	Host         string `json:"host"`
-	Name         string `json:"name"`
-	PlayersCount int32  `json:"playersCount"`
+	// Host of the server in `address:port` format.
+	Host string `json:"host"`
+	// Display name of the server.
+	Name string `json:"name"`
+	// Number of players currently connected to the server.
+	PlayersCount int32 `json:"playersCount"`
 }
 
 // GetHost returns the value of Host.

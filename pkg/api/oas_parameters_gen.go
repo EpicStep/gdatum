@@ -17,9 +17,9 @@ import (
 
 // GetServerParams is parameters of getServer operation.
 type GetServerParams struct {
-	// Multiplayer platform name.
+	// Identifier of the multiplayer platform (for example, `ragemp` or `magestic`).
 	MultiplayerName string
-	// Server host.
+	// Host of the server in `address:port` format.
 	ServerHost string
 }
 
@@ -137,7 +137,7 @@ func decodeGetServerParams(args [2]string, argsEscaped bool, r *http.Request) (p
 
 // ListMultiplayerSummariesParams is parameters of listMultiplayerSummaries operation.
 type ListMultiplayerSummariesParams struct {
-	// Sort order by current players count.
+	// If true, sort platforms by current player count in ascending order. Defaults to descending.
 	PlayersOrderAsc OptBool `json:",omitempty,omitzero"`
 }
 
@@ -202,15 +202,15 @@ func decodeListMultiplayerSummariesParams(args [0]string, argsEscaped bool, r *h
 
 // ListServerStatisticsParams is parameters of listServerStatistics operation.
 type ListServerStatisticsParams struct {
-	// Multiplayer platform name.
+	// Identifier of the multiplayer platform (for example, `ragemp` or `magestic`).
 	MultiplayerName string
-	// Server host.
+	// Host of the server in `address:port` format.
 	ServerHost string
-	// Start of the time range.
+	// Inclusive start of the time range to query.
 	From time.Time
-	// End of the time range.
+	// Inclusive end of the time range to query.
 	To time.Time
-	// Output precision.
+	// Granularity at which data points are aggregated.
 	Precision OptListServerStatisticsPrecision `json:",omitempty,omitzero"`
 }
 
@@ -485,15 +485,16 @@ func decodeListServerStatisticsParams(args [2]string, argsEscaped bool, r *http.
 
 // ListServerSummariesParams is parameters of listServerSummaries operation.
 type ListServerSummariesParams struct {
-	// Multiplayer platform name.
+	// Identifier of the multiplayer platform (for example, `ragemp` or `magestic`).
 	MultiplayerName string
-	// Sort order by players count.
+	// If true, sort servers by current player count in ascending order. Defaults to descending.
 	PlayersOrderAsc OptBool `json:",omitempty,omitzero"`
-	// Maximum number of items to return in the response. Used for pagination.
+	// Maximum number of servers to return. Used together with `offset` for pagination.
 	Limit OptInt32 `json:",omitempty,omitzero"`
-	// Number of servers to skip before starting to collect the result set. Used for pagination.
+	// Number of servers to skip from the start of the result set. Used together with `limit` for
+	// pagination.
 	Offset OptInt32 `json:",omitempty,omitzero"`
-	// Whether to include offline servers.
+	// If true, include servers that are currently offline in the response. Defaults to false.
 	IncludeOffline OptBool `json:",omitempty,omitzero"`
 }
 
@@ -705,7 +706,7 @@ func decodeListServerSummariesParams(args [1]string, argsEscaped bool, r *http.R
 	}
 	// Set default value for query: offset.
 	{
-		val := int32(100)
+		val := int32(0)
 		params.Offset.SetTo(val)
 	}
 	// Decode query: offset.
@@ -745,9 +746,9 @@ func decodeListServerSummariesParams(args [1]string, argsEscaped bool, r *http.R
 					if err := func() error {
 						if err := (validate.Int{
 							MinSet:        true,
-							Min:           1,
-							MaxSet:        true,
-							Max:           100,
+							Min:           0,
+							MaxSet:        false,
+							Max:           0,
 							MinExclusive:  false,
 							MaxExclusive:  false,
 							MultipleOfSet: false,

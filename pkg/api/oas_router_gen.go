@@ -370,7 +370,7 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 							switch method {
 							case "GET":
 								r.name = GetServerOperation
-								r.summary = "Get server by host"
+								r.summary = "Get a server by its host"
 								r.operationID = "getServer"
 								r.operationGroup = ""
 								r.pathPattern = "/multiplayer/{multiplayerName}/server/{serverHost}"
@@ -395,7 +395,7 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 								switch method {
 								case "GET":
 									r.name = ListServerStatisticsOperation
-									r.summary = "Get server statistics by host"
+									r.summary = "Get historical player-count statistics for a server"
 									r.operationID = "listServerStatistics"
 									r.operationGroup = ""
 									r.pathPattern = "/multiplayer/{multiplayerName}/server/{serverHost}/statistics"
@@ -451,7 +451,7 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 					switch method {
 					case "GET":
 						r.name = ListMultiplayerSummariesOperation
-						r.summary = "Get a summary of multiplayer platforms"
+						r.summary = "List player-count summaries for every multiplayer platform"
 						r.operationID = "listMultiplayerSummaries"
 						r.operationGroup = ""
 						r.pathPattern = "/multiplayers/summaries"

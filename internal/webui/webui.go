@@ -1,17 +1,18 @@
 // Copyright 2026 Stepan Rabotkin.
 // SPDX-License-Identifier: Apache-2.0.
 
-package frontend
+package webui
 
 import (
 	"fmt"
+	"io"
 	"io/fs"
 	"net/http"
 	"strings"
 )
 
-// Handler ...
-func Handler(static fs.FS) (http.Handler, error) {
+// FrontendHandler ...
+func FrontendHandler(static fs.FS) (http.Handler, error) {
 	sub, err := fs.Sub(static, "web/out")
 	if err != nil {
 		return nil, fmt.Errorf("fs.Sub: %w", err)
@@ -36,4 +37,34 @@ func (c cleanURLsFS) Open(name string) (fs.File, error) {
 		}
 	}
 	return c.FS.Open(name)
+}
+
+// OpenAPIHandler ...
+func OpenAPIHandler(spec []byte) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/yaml")
+		_, _ = w.Write(spec)
+	})
+}
+
+const docsHTML = `<!doctype html>
+<html>
+<head>
+  <title>API documentation</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+  <script id="api-reference" data-url="/openapi.yaml"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
+</body>
+</html>
+`
+
+// DocsHandler ...
+func DocsHandler() http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		_, _ = io.WriteString(w, docsHTML)
+	})
 }

@@ -29,19 +29,19 @@ func trimTrailingSlashes(u *url.URL) {
 type Invoker interface {
 	// GetServer invokes getServer operation.
 	//
-	// Get server by host.
+	// Get a server by its host.
 	//
 	// GET /multiplayer/{multiplayerName}/server/{serverHost}
 	GetServer(ctx context.Context, params GetServerParams) (GetServerRes, error)
 	// ListMultiplayerSummaries invokes listMultiplayerSummaries operation.
 	//
-	// Get a summary of multiplayer platforms.
+	// List player-count summaries for every multiplayer platform.
 	//
 	// GET /multiplayers/summaries
 	ListMultiplayerSummaries(ctx context.Context, params ListMultiplayerSummariesParams) ([]MultiplayerSummary, error)
 	// ListServerStatistics invokes listServerStatistics operation.
 	//
-	// Get server statistics by host.
+	// Get historical player-count statistics for a server.
 	//
 	// GET /multiplayer/{multiplayerName}/server/{serverHost}/statistics
 	ListServerStatistics(ctx context.Context, params ListServerStatisticsParams) (ListServerStatisticsRes, error)
@@ -94,7 +94,7 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 
 // GetServer invokes getServer operation.
 //
-// Get server by host.
+// Get a server by its host.
 //
 // GET /multiplayer/{multiplayerName}/server/{serverHost}
 func (c *Client) GetServer(ctx context.Context, params GetServerParams) (GetServerRes, error) {
@@ -205,7 +205,7 @@ func (c *Client) sendGetServer(ctx context.Context, params GetServerParams) (res
 
 // ListMultiplayerSummaries invokes listMultiplayerSummaries operation.
 //
-// Get a summary of multiplayer platforms.
+// List player-count summaries for every multiplayer platform.
 //
 // GET /multiplayers/summaries
 func (c *Client) ListMultiplayerSummaries(ctx context.Context, params ListMultiplayerSummariesParams) ([]MultiplayerSummary, error) {
@@ -300,7 +300,7 @@ func (c *Client) sendListMultiplayerSummaries(ctx context.Context, params ListMu
 
 // ListServerStatistics invokes listServerStatistics operation.
 //
-// Get server statistics by host.
+// Get historical player-count statistics for a server.
 //
 // GET /multiplayer/{multiplayerName}/server/{serverHost}/statistics
 func (c *Client) ListServerStatistics(ctx context.Context, params ListServerStatisticsParams) (ListServerStatisticsRes, error) {

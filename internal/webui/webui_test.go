@@ -1,7 +1,7 @@
 // Copyright 2026 Stepan Rabotkin.
 // SPDX-License-Identifier: Apache-2.0.
 
-package frontend
+package webui
 
 import (
 	"io/fs"

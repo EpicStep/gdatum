@@ -1,0 +1,251 @@
+openapi: 3.0.2
+info:
+  version: 1.0.0
+  title: Gdatum API
+  description: Query game-server metadata, live player counts, and historical activity across supported multiplayer platforms.
+servers:
+  - url: https://gdatum.epicstep.dev/api
+    description: Production
+  - url: 127.0.0.1:8080/api
+    description: Local development
+tags:
+  - name: monitoring
+    description: Endpoints for monitoring game servers and their player activity.
+paths:
+  /multiplayers/summaries:
+    get:
+      tags:
+        - monitoring
+      summary: List player-count summaries for every multiplayer platform
+      operationId: listMultiplayerSummaries
+      parameters:
+        - name: playersOrderAsc
+          in: query
+          description: If true, sort platforms by current player count in ascending order. Defaults to descending.
+          schema:
+            type: boolean
+      responses:
+        '200':
+          $ref: "#/components/responses/ListMultiplayerSummariesOK"
+  '/multiplayer/{multiplayerName}/servers':
+    get:
+      tags:
+        - monitoring
+      summary: List servers for a multiplayer platform
+      operationId: listServerSummaries
+      parameters:
+        - name: multiplayerName
+          in: path
+          description: Identifier of the multiplayer platform (for example, `ragemp` or `magestic`).
+          required: true
+          schema:
+            type: string
+        - name: playersOrderAsc
+          in: query
+          description: If true, sort servers by current player count in ascending order. Defaults to descending.
+          schema:
+            type: boolean
+        - name: limit
+          in: query
+          description: Maximum number of servers to return. Used together with `offset` for pagination.
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 100
+            default: 100
+        - name: offset
+          in: query
+          description: Number of servers to skip from the start of the result set. Used together with `limit` for pagination.
+          schema:
+            type: integer
+            format: int32
+            minimum: 0
+            default: 0
+        - name: includeOffline
+          in: query
+          description: If true, include servers that are currently offline in the response. Defaults to false.
+          schema:
+            type: boolean
+      responses:
+        '200':
+          $ref: "#/components/responses/ListServerSummariesOK"
+        '404':
+          description: The requested multiplayer platform is not supported.
+  '/multiplayer/{multiplayerName}/server/{serverHost}':
+    get:
+      tags:
+        - monitoring
+      summary: Get a server by its host
+      operationId: getServer
+      parameters:
+        - name: multiplayerName
+          in: path
+          description: Identifier of the multiplayer platform (for example, `ragemp` or `magestic`).
+          required: true
+          schema:
+            type: string
+        - name: serverHost
+          in: path
+          description: Host of the server in `address:port` format.
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          $ref: "#/components/responses/GetServerOK"
+        '404':
+          description: No server with the given host was found on this platform.
+  '/multiplayer/{multiplayerName}/server/{serverHost}/statistics':
+    get:
+      tags:
+        - monitoring
+      summary: Get historical player-count statistics for a server
+      operationId: listServerStatistics
+      parameters:
+        - name: multiplayerName
+          in: path
+          description: Identifier of the multiplayer platform (for example, `ragemp` or `magestic`).
+          required: true
+          schema:
+            type: string
+        - name: serverHost
+          in: path
+          description: Host of the server in `address:port` format.
+          required: true
+          schema:
+            type: string
+        - name: from
+          in: query
+          description: Inclusive start of the time range to query.
+          required: true
+          schema:
+            type: string
+            format: date-time
+        - name: to
+          in: query
+          description: Inclusive end of the time range to query.
+          required: true
+          schema:
+            type: string
+            format: date-time
+        - name: precision
+          in: query
+          description: Granularity at which data points are aggregated.
+          schema:
+            type: string
+            default: perHour
+            enum:
+              - perHour
+              - perDay
+      responses:
+        '200':
+          $ref: "#/components/responses/ListServerStatisticsOK"
+        '404':
+          description: No server with the given host was found on this platform.
+components:
+  responses:
+    ListMultiplayerSummariesOK:
+      description: Player-count summaries for every supported multiplayer platform.
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: "#/components/schemas/MultiplayerSummary"
+    ListServerSummariesOK:
+      description: Servers belonging to the requested multiplayer platform.
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: "#/components/schemas/ServerSummary"
+    GetServerOK:
+      description: Detailed information about the requested server.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/DetailedServer"
+    ListServerStatisticsOK:
+      description: Time-series player-count statistics for the requested server.
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: "#/components/schemas/ServerStatisticPoint"
+  schemas:
+    MultiplayerSummary:
+      type: object
+      description: Aggregate player activity for a single multiplayer platform.
+      required:
+        - name
+        - playersCount
+      properties:
+        name:
+          type: string
+          description: Identifier of the multiplayer platform.
+        playersCount:
+          type: integer
+          format: int64
+          description: Total number of players currently connected across all servers on the platform.
+    ServerSummary:
+      type: object
+      description: Lightweight representation of a server, suitable for list views.
+      required:
+        - host
+        - name
+        - playersCount
+      properties:
+        host:
+          type: string
+          description: Host of the server in `address:port` format.
+        name:
+          type: string
+          description: Display name of the server.
+        playersCount:
+          type: integer
+          format: int32
+          description: Number of players currently connected to the server.
+    DetailedServer:
+      type: object
+      description: Detailed information about a single server.
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          description: Display name of the server.
+        url:
+          type: string
+          description: Public URL advertised by the server, if any.
+        gamemode:
+          type: string
+          description: Game mode reported by the server.
+        language:
+          type: string
+          description: Primary language reported by the server.
+        playersCount:
+          type: integer
+          format: int64
+          description: Number of players currently connected to the server.
+        collectedAt:
+          type: string
+          format: date-time
+          description: Time at which this snapshot was collected.
+    ServerStatisticPoint:
+      type: object
+      description: A single data point in a server's historical player-count series.
+      required:
+        - collectedAt
+        - playersCount
+      properties:
+        collectedAt:
+          type: string
+          format: date-time
+          description: Time at which this measurement was collected.
+        playersCount:
+          type: integer
+          format: int32
+          description: Number of players connected to the server at `collectedAt`.

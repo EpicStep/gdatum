@@ -22,7 +22,6 @@ import (
 	clickhouseAdapter "github.com/EpicStep/gdatum/internal/adapters/clickhouse"
 	"github.com/EpicStep/gdatum/internal/collector"
 	"github.com/EpicStep/gdatum/internal/config"
-	"github.com/EpicStep/gdatum/internal/frontend"
 	"github.com/EpicStep/gdatum/internal/handlers/admin"
 	apiHandler "github.com/EpicStep/gdatum/internal/handlers/api"
 	clickhouseRepository "github.com/EpicStep/gdatum/internal/infrastructure/repository/clickhouse"
@@ -31,6 +30,7 @@ import (
 	"github.com/EpicStep/gdatum/internal/metrics"
 	"github.com/EpicStep/gdatum/internal/utils/buildinfo"
 	"github.com/EpicStep/gdatum/internal/utils/migrations"
+	"github.com/EpicStep/gdatum/internal/webui"
 	"github.com/EpicStep/gdatum/pkg/api"
 )
 
@@ -93,9 +93,9 @@ func run(logger *zap.Logger) error {
 	statsHandler := collector.New(repo, metrics.NewCollectorMetrics(prometheus.DefaultRegisterer), logger)
 	statsCollectorWorker := worker.New("stats-collector", time.Hour, statsHandler.Handle, logger)
 
-	frontendHandler, err := frontend.Handler(gdatum.FrontendFS)
+	frontendHandler, err := webui.FrontendHandler(gdatum.FrontendFS)
 	if err != nil {
-		return fmt.Errorf("frontend.Handler: %w", err)
+		return fmt.Errorf("webui.Handler: %w", err)
 	}
 
 	apiServer, err := api.NewServer(apiHandler.New(repo))
@@ -107,6 +107,8 @@ func run(logger *zap.Logger) error {
 
 	publicServerMux.Handle("/", frontendHandler)
 	publicServerMux.Handle("/api/", http.StripPrefix("/api", apiServer))
+	publicServerMux.Handle("/openapi.yaml", webui.OpenAPIHandler(gdatum.OpenAPISpec))
+	publicServerMux.Handle("/docs", webui.DocsHandler())
 
 	publicServer := server.New(cfg.PublicListenAddress, publicServerMux, logger.With(zap.String("kind", "public")))
 	adminServer := server.New(cfg.AdminListenAddress, admin.Handler(), logger.With(zap.String("kind", "admin")))

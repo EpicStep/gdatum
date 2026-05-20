@@ -35,7 +35,7 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 
 // handleGetServerRequest handles getServer operation.
 //
-// Get server by host.
+// Get a server by its host.
 //
 // GET /multiplayer/{multiplayerName}/server/{serverHost}
 func (s *Server) handleGetServerRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
@@ -127,7 +127,7 @@ func (s *Server) handleGetServerRequest(args [2]string, argsEscaped bool, w http
 		mreq := middleware.Request{
 			Context:          ctx,
 			OperationName:    GetServerOperation,
-			OperationSummary: "Get server by host",
+			OperationSummary: "Get a server by its host",
 			OperationID:      "getServer",
 			Body:             nil,
 			RawBody:          rawBody,
@@ -182,7 +182,7 @@ func (s *Server) handleGetServerRequest(args [2]string, argsEscaped bool, w http
 
 // handleListMultiplayerSummariesRequest handles listMultiplayerSummaries operation.
 //
-// Get a summary of multiplayer platforms.
+// List player-count summaries for every multiplayer platform.
 //
 // GET /multiplayers/summaries
 func (s *Server) handleListMultiplayerSummariesRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
@@ -274,7 +274,7 @@ func (s *Server) handleListMultiplayerSummariesRequest(args [0]string, argsEscap
 		mreq := middleware.Request{
 			Context:          ctx,
 			OperationName:    ListMultiplayerSummariesOperation,
-			OperationSummary: "Get a summary of multiplayer platforms",
+			OperationSummary: "List player-count summaries for every multiplayer platform",
 			OperationID:      "listMultiplayerSummaries",
 			Body:             nil,
 			RawBody:          rawBody,
@@ -325,7 +325,7 @@ func (s *Server) handleListMultiplayerSummariesRequest(args [0]string, argsEscap
 
 // handleListServerStatisticsRequest handles listServerStatistics operation.
 //
-// Get server statistics by host.
+// Get historical player-count statistics for a server.
 //
 // GET /multiplayer/{multiplayerName}/server/{serverHost}/statistics
 func (s *Server) handleListServerStatisticsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
@@ -417,7 +417,7 @@ func (s *Server) handleListServerStatisticsRequest(args [2]string, argsEscaped b
 		mreq := middleware.Request{
 			Context:          ctx,
 			OperationName:    ListServerStatisticsOperation,
-			OperationSummary: "Get server statistics by host",
+			OperationSummary: "Get historical player-count statistics for a server",
 			OperationID:      "listServerStatistics",
 			Body:             nil,
 			RawBody:          rawBody,
