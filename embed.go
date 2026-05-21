@@ -14,7 +14,7 @@ var MigrationsFS embed.FS
 
 // FrontendFS ...
 //
-//go:embed web/out
+//go:embed all:web/out
 var FrontendFS embed.FS
 
 // OpenAPISpec ...

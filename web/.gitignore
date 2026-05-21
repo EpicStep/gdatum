@@ -1,7 +1,13 @@
 node_modules
 .next
-out
 *.tsbuildinfo
 next-env.d.ts
 .env*.local
 .pnpm-store
+
+# Static export output. Real build artefacts are gitignored, but the
+# directory itself ships with a .gitkeep so Go's //go:embed in embed.go
+# always finds at least one file — `go build` / lint / test on a bare
+# checkout don't need a frontend build first.
+out/*
+!out/.gitkeep
