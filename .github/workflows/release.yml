@@ -68,7 +68,7 @@ jobs:
       - name: Release
         uses: goreleaser/goreleaser-action@v7
         with:
-          version: v2.12.5
+          version: v2.15.4
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
