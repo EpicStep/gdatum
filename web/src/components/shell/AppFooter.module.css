@@ -1,0 +1,30 @@
+.appFooter {
+  border-top: 1px solid var(--border-color);
+  background: color-mix(in oklch, var(--surface-primary) 70%, transparent);
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+  padding-block: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--label-secondary);
+  font-size: 13px;
+}
+
+.links {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.linkIconLead {
+  margin-right: 6px;
+  vertical-align: text-bottom;
+}

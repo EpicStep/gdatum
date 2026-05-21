@@ -9,6 +9,12 @@ env:
 metadata:
   mod_timestamp: "{{ .CommitTimestamp }}"
 
+before:
+  hooks:
+    # Build the Next.js static export into web/out/ so the Go binary picks
+    # it up via //go:embed before goreleaser starts compiling.
+    - ./hack/build-frontend.sh
+
 builds:
   - main: ./cmd/app
     env:

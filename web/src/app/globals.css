@@ -1,0 +1,94 @@
+/* Vega tokens + theme are imported in layout.tsx before this file.
+ * This file holds only what must stay global:
+ *   - root design tokens (brand accent, content sizing)
+ *   - the .brand-gdatum class that re-tints semantic vega vars
+ *   - html/body reset + ambient background gradient
+ * Everything component-scoped lives in *.module.css next to the component.
+ */
+
+:root {
+  --brand-accent: oklch(72% 0.18 220);
+  --brand-accent-hover: oklch(76% 0.19 220);
+  --brand-accent-active: oklch(66% 0.18 220);
+  --brand-accent-soft: color-mix(in oklch, var(--brand-accent) 12%, transparent);
+
+  --brand-success: oklch(72% 0.16 150);
+  --brand-warning: oklch(80% 0.16 75);
+
+  --content-max-width: 1200px;
+  --content-gap: 24px;
+}
+
+.brand-gdatum {
+  --fills-primary: var(--brand-accent);
+  --fills-primary-hover: var(--brand-accent-hover);
+  --fills-primary-active: var(--brand-accent-active);
+  --focus-color: var(--brand-accent);
+  --link-color: var(--brand-accent);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--background-color);
+  color: var(--text-color);
+  font-family:
+    'Inter',
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Ambient gradient backdrop. Body-level decoration, intentionally global. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(
+      80vmax 60vmax at 85% -10%,
+      color-mix(in oklch, var(--brand-accent) 14%, transparent) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      60vmax 50vmax at -10% 110%,
+      color-mix(in oklch, var(--brand-accent) 10%, transparent) 0%,
+      transparent 65%
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

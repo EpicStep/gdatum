@@ -1,0 +1,12 @@
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--label-secondary);
+  font-size: 13px;
+  transition: color 150ms;
+}
+
+.crumb:hover {
+  color: var(--text-color);
+}

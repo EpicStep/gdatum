@@ -1,0 +1,16 @@
+# pnpm 11+ moved settings out of package.json. We use this file for
+# project-level pnpm settings; the `packages` field is intentionally
+# omitted because this is a single-package project, not a workspace.
+
+# Allow these dependencies to run their postinstall lifecycle scripts.
+# Without this, pnpm prints ERR_PNPM_IGNORED_BUILDS during install.
+#
+# - sharp: only used by Next.js for image optimisation. We set
+#   `images.unoptimized: true`, but allowing its build keeps `pnpm install`
+#   non-interactive in CI either way.
+# - unrs-resolver: native resolver used by eslint-import-resolver-typescript
+#   (transitive via eslint-config-next) to resolve TS path aliases. Author
+#   is Sukka/oxc team; binary comes from npm scope @unrs/resolver-binding-*.
+allowBuilds:
+  sharp: true
+  unrs-resolver: true

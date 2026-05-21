@@ -1,0 +1,49 @@
+.chartCard {
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--surface-primary);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.titleMeta {
+  color: var(--label-secondary);
+}
+
+.controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--label-secondary);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fills-primary);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--fills-primary) 18%, transparent);
+}

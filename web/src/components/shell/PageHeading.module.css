@@ -1,0 +1,19 @@
+.pageHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meta {
+  color: var(--label-secondary);
+  font-size: 14px;
+}
+
+.title {
+  letter-spacing: -0.02em;
+}
+
+.description {
+  color: var(--label-secondary);
+  max-width: 60ch;
+}

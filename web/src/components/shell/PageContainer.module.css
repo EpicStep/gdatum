@@ -1,0 +1,14 @@
+.pageContainer {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+  padding-block: clamp(24px, 5vw, 56px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+}
+
+.pageContainerTight {
+  padding-block: clamp(16px, 3vw, 32px);
+}

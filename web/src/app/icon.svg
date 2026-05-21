@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="gdatum">
+  <defs>
+    <linearGradient id="gdatum-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#26C9FF"/>
+      <stop offset="100%" stop-color="#1259D8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#gdatum-bg)"/>
+  <path d="M 12 24 L 22 24 L 26 14 L 32 32 L 38 18 L 46 18"
+        stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M 46 18 L 46 42 Q 46 50 38 50 L 28 50"
+        stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="26" cy="50" r="3" fill="#7FFEC8"/>
+</svg>

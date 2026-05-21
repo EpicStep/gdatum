@@ -1,0 +1,42 @@
+{
+  "name": "gdatum-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "tsc --noEmit",
+    "gen:api": "openapi-typescript ../api/spec.yaml -o src/lib/api/schema.ts",
+    "gen:assets": "node scripts/generate-assets.mjs"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.100.11",
+    "@vega-ui/icons": "^2.4.0",
+    "@vega-ui/react": "^2.4.0",
+    "@vega-ui/theme-core": "^2.4.0",
+    "next": "^16.2.6",
+    "openapi-fetch": "^0.17.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.3",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "^16.2.6",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.6.0",
+    "openapi-typescript": "^7.13.0",
+    "sharp": "^0.34.5",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.59.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

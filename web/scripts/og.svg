@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg-page" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="100%" stop-color="#070A14"/>
+    </linearGradient>
+    <radialGradient id="glow-tr" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1100 -80) rotate(120) scale(800)">
+      <stop offset="0%" stop-color="#26C9FF" stop-opacity="0.36"/>
+      <stop offset="60%" stop-color="#26C9FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-bl" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(80 720) rotate(-50) scale(700)">
+      <stop offset="0%" stop-color="#1259D8" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#1259D8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mark-bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#26C9FF"/>
+      <stop offset="100%" stop-color="#1259D8"/>
+    </linearGradient>
+    <linearGradient id="text-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D0E2FF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg-page)"/>
+  <rect width="1200" height="630" fill="url(#glow-tr)"/>
+  <rect width="1200" height="630" fill="url(#glow-bl)"/>
+
+  <!-- Mark + brand row -->
+  <g transform="translate(80 80)">
+    <rect width="56" height="56" rx="13" fill="url(#mark-bg)"/>
+    <g transform="translate(0 0) scale(0.875)">
+      <path d="M 12 24 L 22 24 L 26 14 L 32 32 L 38 18 L 46 18"
+            stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M 46 18 L 46 42 Q 46 50 38 50 L 28 50"
+            stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="26" cy="50" r="3" fill="#7FFEC8"/>
+    </g>
+    <text x="76" y="40" font-family="-apple-system, system-ui, 'Segoe UI', Roboto, sans-serif" font-size="32" font-weight="700" fill="#FFFFFF" letter-spacing="-0.5">gdatum</text>
+  </g>
+
+  <!-- Headline -->
+  <text x="80" y="290" font-family="-apple-system, system-ui, 'Segoe UI', Roboto, sans-serif" font-size="80" font-weight="800" fill="url(#text-fill)" letter-spacing="-2.4">Live multiplayer</text>
+  <text x="80" y="380" font-family="-apple-system, system-ui, 'Segoe UI', Roboto, sans-serif" font-size="80" font-weight="800" fill="url(#text-fill)" letter-spacing="-2.4">server stats.</text>
+
+  <!-- Platforms badge row -->
+  <g font-family="-apple-system, system-ui, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="600">
+    <rect x="80"  y="450" width="118" height="44" rx="12" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)"/>
+    <text x="139" y="479" text-anchor="middle" fill="#E8F1FF">GTA RP</text>
+
+    <rect x="216" y="450" width="106" height="44" rx="12" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)"/>
+    <text x="269" y="479" text-anchor="middle" fill="#E8F1FF">alt:V</text>
+
+    <rect x="340" y="450" width="148" height="44" rx="12" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)"/>
+    <text x="414" y="479" text-anchor="middle" fill="#E8F1FF">RAGE MP</text>
+
+    <rect x="506" y="450" width="158" height="44" rx="12" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)"/>
+    <text x="585" y="479" text-anchor="middle" fill="#E8F1FF">MAJESTIC</text>
+  </g>
+
+  <!-- Footer URL -->
+  <text x="80" y="570" font-family="-apple-system, system-ui, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="500" fill="#9AB1D6" letter-spacing="-0.2">gdatum.epicstep.dev</text>
+
+  <!-- Right-side sparkline decoration -->
+  <g opacity="0.65">
+    <path d="M 700 360 L 760 360 L 780 320 L 820 400 L 860 300 L 900 360 L 960 360 L 985 280 L 1020 360 L 1080 360"
+          stroke="#26C9FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="1080" cy="360" r="6" fill="#7FFEC8"/>
+  </g>
+</svg>
