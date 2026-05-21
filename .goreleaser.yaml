@@ -33,7 +33,7 @@ builds:
     flags:
       - -trimpath
     ldflags:
-      - -s -w -X '{{ .Env.MODULE_NAME }}/internal/utils/buildinfo.binaryVersion=v{{ .Version }}'
+      - -s -w -X '{{ .Env.MODULE_NAME }}/internal/utils/buildinfo.binaryVersion={{ .Version }}'
 
 archives:
   - formats: [ "tar.gz" ]
@@ -66,7 +66,7 @@ dockers_v2:
     images:
       - "{{ .Env.IMAGE_NAME }}"
     tags:
-      - "v{{ .Version }}"
+      - "{{ .Version }}"
       - "latest"
     platforms:
       - linux/amd64
@@ -85,7 +85,7 @@ dockers_v2:
     build_args:
       IMG_TAG: debug-nonroot
     tags:
-      - "v{{ .Version }}-debug"
+      - "{{ .Version }}-debug"
     platforms:
       - linux/amd64
       - linux/arm64
