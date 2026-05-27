@@ -5,7 +5,6 @@ package api
 
 import (
 	"context"
-	"fmt"
 
 	"github.com/go-faster/errors"
 	"github.com/samber/lo"
@@ -32,7 +31,7 @@ func New(repo domain.Repository) *Handlers {
 func (h *Handlers) ListMultiplayerSummaries(ctx context.Context, params api.ListMultiplayerSummariesParams) ([]api.MultiplayerSummary, error) {
 	summary, err := h.repo.ListMultiplayerSummaries(ctx, params.PlayersOrderAsc.Value)
 	if err != nil {
-		return nil, fmt.Errorf("h.repo.ListMultiplayerSummaries: %w", err)
+		return nil, errors.Wrap(err, "list multiplayer summaries")
 	}
 
 	return lo.Map(summary, func(multiplayer domain.MultiplayerSummary, _ int) api.MultiplayerSummary {
@@ -53,7 +52,7 @@ func (h *Handlers) ListServerSummaries(ctx context.Context, params api.ListServe
 		Offset:          params.Offset.Value,
 	})
 	if err != nil {
-		return nil, fmt.Errorf("h.repo.ListServerSummaries: %w", err)
+		return nil, errors.Wrap(err, "list server summaries")
 	}
 
 	resp := api.ListServerSummariesOKApplicationJSON(lo.Map(servers, func(server domain.ServerSummary, _ int) api.ServerSummary {
@@ -75,7 +74,7 @@ func (h *Handlers) GetServer(ctx context.Context, params api.GetServerParams) (a
 			return &api.GetServerNotFound{}, nil
 		}
 
-		return nil, fmt.Errorf("h.repo.GetServer: %w", err)
+		return nil, errors.Wrap(err, "get server")
 	}
 
 	return bindDetailedServer(server), nil
@@ -97,7 +96,7 @@ func (h *Handlers) ListServerStatistics(ctx context.Context, params api.ListServ
 			return &api.ListServerStatisticsNotFound{}, nil
 		}
 
-		return nil, fmt.Errorf("h.repo.ListServerStatistics: %w", err)
+		return nil, errors.Wrap(err, "list server statistics")
 	}
 
 	resp := api.ListServerStatisticsOKApplicationJSON(lo.Map(statistics, func(point domain.ServerStatisticPoint, _ int) api.ServerStatisticPoint {

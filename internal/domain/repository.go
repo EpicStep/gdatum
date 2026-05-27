@@ -5,9 +5,9 @@ package domain
 
 import (
 	"context"
-	"errors"
-	"fmt"
 	"time"
+
+	"github.com/go-faster/errors"
 )
 
 // Repository ...
@@ -99,7 +99,7 @@ type ListServerStatisticsParams struct {
 // Validate ...
 func (s ListServerStatisticsParams) Validate() error {
 	if err := s.TimeRange.Validate(serverStatisticsMaxTimeRangeDelta); err != nil {
-		return fmt.Errorf("s.TimeRange.Validate: %w", err)
+		return errors.Wrap(err, "validate time range")
 	}
 
 	return nil

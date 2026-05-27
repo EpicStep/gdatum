@@ -145,9 +145,14 @@ When you change the API spec, run `pnpm gen:api` and commit the updated
 
 - **Imports** — keep stdlib, third-party, and local groups separate;
   `goimports` handles this automatically.
-- **Errors** — wrap with `fmt.Errorf("op: %w", err)` and check with
-  `errors.Is` / `errors.As`. Sentinel errors live in
-  [`internal/domain/errors.go`](internal/domain/errors.go).
+- **Errors** — use [`github.com/go-faster/errors`](https://github.com/go-faster/errors)
+  exclusively; the stdlib `"errors"` package is banned by `depguard`
+  in [`.golangci.yml`](.golangci.yml), and `fmt.Errorf` is not used for
+  wrapping. Wrap with `errors.Wrap(err, "lowercase op")` (or
+  `errors.Wrapf` when formatting) and check with `errors.Is` /
+  `errors.As`. Skip prefixes like `failed to`/`could not` and Go
+  function names — the stack frame already has those. Sentinel errors
+  live in [`internal/domain/errors.go`](internal/domain/errors.go).
 - **Logging** — use the package-level `zap.L()` logger; pass an
   explicit `*zap.Logger` to constructors that need contextual fields.
 

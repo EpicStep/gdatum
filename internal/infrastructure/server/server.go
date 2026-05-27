@@ -5,10 +5,10 @@ package server
 
 import (
 	"context"
-	"errors"
 	"net/http"
 	"time"
 
+	"github.com/go-faster/errors"
 	"go.uber.org/zap"
 )
 

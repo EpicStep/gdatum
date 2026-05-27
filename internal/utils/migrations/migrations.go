@@ -5,10 +5,10 @@ package migrations
 
 import (
 	"context"
-	"fmt"
 	"io/fs"
 
 	"github.com/ClickHouse/clickhouse-go/v2"
+	"github.com/go-faster/errors"
 	goose "github.com/pressly/goose/v3"
 )
 
@@ -21,23 +21,23 @@ const (
 func Run(ctx context.Context, dsn string, fSys fs.FS) error {
 	opts, err := clickhouse.ParseDSN(dsn)
 	if err != nil {
-		return fmt.Errorf("clickhouse.ParseDSN: %w", err)
+		return errors.Wrap(err, "parse dsn")
 	}
 
 	db := clickhouse.OpenDB(opts)
 
 	if err = db.PingContext(ctx); err != nil {
-		return fmt.Errorf("db.Ping: %w", err)
+		return errors.Wrap(err, "ping db")
 	}
 
 	goose.SetBaseFS(fSys)
 
 	if err = goose.SetDialect(gooseDialect); err != nil {
-		return fmt.Errorf("goose.SetDialect: %w", err)
+		return errors.Wrap(err, "set goose dialect")
 	}
 
 	if err = goose.UpContext(ctx, db, gooseMigrationsDir); err != nil {
-		return fmt.Errorf("goose.Up: %w", err)
+		return errors.Wrap(err, "run migrations")
 	}
 
 	return nil

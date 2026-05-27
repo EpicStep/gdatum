@@ -14,6 +14,7 @@ import (
 
 	chgo "github.com/ClickHouse/clickhouse-go/v2"
 	"github.com/ClickHouse/clickhouse-go/v2/lib/driver"
+	"github.com/go-faster/errors"
 	"github.com/prometheus/client_golang/prometheus"
 	"go.uber.org/zap"
 	"golang.org/x/sync/errgroup"
@@ -62,7 +63,7 @@ func run(logger *zap.Logger) error {
 
 	cfg, err := config.Load()
 	if err != nil {
-		return fmt.Errorf("config.Load: %w", err)
+		return errors.Wrap(err, "load config")
 	}
 
 	zap.L().Info("loaded config", zap.Inline(cfg))
@@ -71,7 +72,7 @@ func run(logger *zap.Logger) error {
 		logger.Info("running migrations")
 		err = migrations.Run(ctx, cfg.DatabaseDSN, gdatum.MigrationsFS)
 		if err != nil {
-			return fmt.Errorf("migrations.Run: %w", err)
+			return errors.Wrap(err, "run migrations")
 		}
 
 		return nil
@@ -79,7 +80,7 @@ func run(logger *zap.Logger) error {
 
 	db, err := openDB(ctx, cfg.DatabaseDSN)
 	if err != nil {
-		return fmt.Errorf("openDB: %w", err)
+		return errors.Wrap(err, "open db")
 	}
 
 	defer func() {
@@ -95,12 +96,12 @@ func run(logger *zap.Logger) error {
 
 	frontendHandler, err := webui.FrontendHandler(gdatum.FrontendFS)
 	if err != nil {
-		return fmt.Errorf("webui.Handler: %w", err)
+		return errors.Wrap(err, "build frontend handler")
 	}
 
 	apiServer, err := api.NewServer(apiHandler.New(repo))
 	if err != nil {
-		return fmt.Errorf("api.NewServer: %w", err)
+		return errors.Wrap(err, "create api server")
 	}
 
 	publicServerMux := http.NewServeMux()
@@ -125,7 +126,7 @@ func run(logger *zap.Logger) error {
 	})
 
 	if err = eg.Wait(); err != nil {
-		return fmt.Errorf("eg.Wait: %w", err)
+		return err
 	}
 
 	return nil
@@ -134,19 +135,19 @@ func run(logger *zap.Logger) error {
 func openDB(ctx context.Context, dsn string) (driver.Conn, error) {
 	dbOpts, err := chgo.ParseDSN(dsn)
 	if err != nil {
-		return nil, fmt.Errorf("clickhouse.ParseDSN: %w", err)
+		return nil, errors.Wrap(err, "parse dsn")
 	}
 
 	db, err := chgo.Open(dbOpts)
 	if err != nil {
-		return nil, fmt.Errorf("clickhouse.Open: %w", err)
+		return nil, errors.Wrap(err, "open clickhouse")
 	}
 
 	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
 
 	if err = db.Ping(ctx); err != nil {
-		return nil, fmt.Errorf("db.Ping: %w", err)
+		return nil, errors.Wrap(err, "ping db")
 	}
 
 	return db, nil

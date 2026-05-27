@@ -6,8 +6,9 @@ package magestic
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"net/http"
+
+	"github.com/go-faster/errors"
 )
 
 const (
@@ -43,12 +44,12 @@ func New(opts NewOpts) *Client {
 func (c *Client) Servers(ctx context.Context) (Servers, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, serverListURL, nil)
 	if err != nil {
-		return nil, fmt.Errorf("http.NewRequest: %w", err)
+		return nil, errors.Wrap(err, "build request")
 	}
 
 	resp, err := c.client.Do(req)
 	if err != nil {
-		return nil, fmt.Errorf("client.Do: %w", err)
+		return nil, errors.Wrap(err, "do request")
 	}
 
 	defer resp.Body.Close() //nolint:errcheck
@@ -57,7 +58,7 @@ func (c *Client) Servers(ctx context.Context) (Servers, error) {
 
 	err = json.NewDecoder(resp.Body).Decode(&responseBody)
 	if err != nil {
-		return nil, fmt.Errorf("json.Decode: %w", err)
+		return nil, errors.Wrap(err, "decode response")
 	}
 
 	return responseBody.Result.Servers, nil

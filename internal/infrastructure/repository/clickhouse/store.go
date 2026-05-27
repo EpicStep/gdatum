@@ -8,6 +8,7 @@ import (
 	"fmt"
 
 	"github.com/ClickHouse/clickhouse-go/v2/lib/driver"
+	"github.com/go-faster/errors"
 	"github.com/huandu/go-sqlbuilder"
 
 	"github.com/EpicStep/gdatum/internal/domain"
@@ -41,7 +42,7 @@ func (s *Store) InsertServers(ctx context.Context, servers []Server) error {
 
 	batch, err := s.db.PrepareBatch(ctx, sqlRaw)
 	if err != nil {
-		return fmt.Errorf("s.db.PrepareBatch: %w", err)
+		return errors.Wrap(err, "prepare batch")
 	}
 
 	for _, server := range servers {
@@ -56,12 +57,12 @@ func (s *Store) InsertServers(ctx context.Context, servers []Server) error {
 			server.CollectedAt,
 		)
 		if err != nil {
-			return fmt.Errorf("batch.Append: %w", err)
+			return errors.Wrap(err, "append batch")
 		}
 	}
 
 	if err = batch.Send(); err != nil {
-		return fmt.Errorf("batch.Send: %w", err)
+		return errors.Wrap(err, "send batch")
 	}
 
 	return nil
@@ -84,7 +85,7 @@ func (s *Store) ListMultiplayerSummaries(ctx context.Context, playersOrderAsc bo
 
 	var result []MultiplayerSummary
 	if err := s.db.Select(ctx, &result, sqlRaw, args...); err != nil {
-		return nil, fmt.Errorf("s.db.Select: %w", err)
+		return nil, errors.Wrap(err, "select")
 	}
 
 	return result, nil
@@ -116,7 +117,7 @@ func (s *Store) ListServerSummaries(ctx context.Context, params domain.ListServe
 
 	var result []ServerSummary
 	if err := s.db.Select(ctx, &result, sqlRaw, args...); err != nil {
-		return nil, fmt.Errorf("s.db.Select: %w", err)
+		return nil, errors.Wrap(err, "select")
 	}
 
 	return result, nil
@@ -146,7 +147,7 @@ func (s *Store) GetServer(ctx context.Context, multiplayer domain.Multiplayer, h
 
 	var srv Server
 	if err := s.db.QueryRow(ctx, sqlRaw, args...).ScanStruct(&srv); err != nil {
-		return Server{}, fmt.Errorf("s.db.QueryRow: %w", err)
+		return Server{}, errors.Wrap(err, "query row")
 	}
 
 	return srv, nil
@@ -180,7 +181,7 @@ func (s *Store) ListServerStatistics(ctx context.Context, params domain.ListServ
 
 	var result []ServerStatisticPoint
 	if err := s.db.Select(ctx, &result, sqlRaw, args...); err != nil {
-		return nil, fmt.Errorf("s.db.Select: %w", err)
+		return nil, errors.Wrap(err, "select")
 	}
 
 	return result, nil

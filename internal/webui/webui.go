@@ -4,18 +4,19 @@
 package webui
 
 import (
-	"fmt"
 	"io"
 	"io/fs"
 	"net/http"
 	"strings"
+
+	"github.com/go-faster/errors"
 )
 
 // FrontendHandler ...
 func FrontendHandler(static fs.FS) (http.Handler, error) {
 	sub, err := fs.Sub(static, "web/out")
 	if err != nil {
-		return nil, fmt.Errorf("fs.Sub: %w", err)
+		return nil, errors.Wrap(err, "open frontend assets")
 	}
 
 	return http.FileServer(http.FS(cleanURLsFS{sub})), nil

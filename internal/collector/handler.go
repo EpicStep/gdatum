@@ -5,10 +5,10 @@ package collector
 
 import (
 	"context"
-	"fmt"
 	"time"
 
 	"github.com/cenkalti/backoff/v5"
+	"github.com/go-faster/errors"
 	"go.uber.org/zap"
 
 	magesticAdapter "github.com/EpicStep/gdatum/internal/adapters/magestic"
@@ -81,7 +81,7 @@ func (h *Handler) Handle(ctx context.Context) error {
 					zap.Error(err),
 				)
 
-				return fmt.Errorf("h.repo.InsertServers: %w", err)
+				return errors.Wrap(err, "insert servers")
 			}
 
 			return nil
@@ -91,7 +91,7 @@ func (h *Handler) Handle(ctx context.Context) error {
 	)
 	if err != nil {
 		h.metrics.RecordInsertError()
-		return fmt.Errorf("backoff.Retry: %w", err)
+		return err
 	}
 
 	return nil

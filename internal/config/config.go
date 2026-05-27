@@ -4,9 +4,9 @@
 package config
 
 import (
-	"fmt"
 	"os"
 
+	"github.com/go-faster/errors"
 	validation "github.com/go-ozzo/ozzo-validation/v4"
 	"go.uber.org/zap/zapcore"
 )
@@ -41,7 +41,7 @@ func Load() (*Config, error) {
 	}
 
 	if err := cfg.validate(); err != nil {
-		return nil, fmt.Errorf("failed to validate config: %w", err)
+		return nil, errors.Wrap(err, "validate config")
 	}
 
 	return cfg, nil

@@ -6,9 +6,8 @@ package clickhouse
 import (
 	"context"
 	"database/sql"
-	"errors"
-	"fmt"
 
+	"github.com/go-faster/errors"
 	"github.com/samber/lo"
 
 	"github.com/EpicStep/gdatum/internal/domain"
@@ -94,7 +93,7 @@ func (a *Adapter) GetServer(ctx context.Context, multiplayer domain.Multiplayer,
 // ListServerSummaries ...
 func (a *Adapter) ListServerSummaries(ctx context.Context, params domain.ListServerSummariesParams) ([]domain.ServerSummary, error) {
 	if err := params.Validate(); err != nil {
-		return nil, fmt.Errorf("params.Validate: %w", err)
+		return nil, errors.Wrap(err, "validate params")
 	}
 
 	servers, err := a.store.ListServerSummaries(ctx, params)
@@ -114,7 +113,7 @@ func (a *Adapter) ListServerSummaries(ctx context.Context, params domain.ListSer
 // ListServerStatistics ...
 func (a *Adapter) ListServerStatistics(ctx context.Context, params domain.ListServerStatisticsParams) ([]domain.ServerStatisticPoint, error) {
 	if err := params.Validate(); err != nil {
-		return nil, fmt.Errorf("params.Validate: %w", err)
+		return nil, errors.Wrap(err, "validate params")
 	}
 
 	statistics, err := a.store.ListServerStatistics(ctx, params)

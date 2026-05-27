@@ -16,6 +16,7 @@ linters:
   enable:
     - bodyclose
     - contextcheck
+    - depguard
     - errname
     - errorlint
     - goconst
@@ -32,6 +33,13 @@ linters:
     - usestdlibvars
     - wastedassign
   settings:
+    depguard:
+      rules:
+        no-stdlib-errors:
+          list-mode: lax
+          deny:
+            - pkg: errors
+              desc: use github.com/go-faster/errors instead of the stdlib package
     errcheck:
       check-type-assertions: true
       check-blank: true

@@ -3,7 +3,7 @@
 
 package domain
 
-import "errors"
+import "github.com/go-faster/errors"
 
 var (
 	// ErrServerNotFound ...
