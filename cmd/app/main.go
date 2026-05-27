@@ -126,7 +126,7 @@ func run(logger *zap.Logger) error {
 	})
 
 	if err = eg.Wait(); err != nil {
-		return err
+		return errors.Wrap(err, "errgroup run")
 	}
 
 	return nil
