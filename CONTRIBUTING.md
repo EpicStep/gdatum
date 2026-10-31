@@ -11,7 +11,7 @@ deeper look at how the system is put together, see
 
 | Tool        | Version  | Notes                                                |
 |-------------|----------|------------------------------------------------------|
-| Go          | 1.26+    | See [`go.mod`](go.mod).                              |
+| Go          | 1.27+    | See [`go.mod`](go.mod).                              |
 | Node.js     | 20+      | For the embedded frontend.                           |
 | pnpm        | 11+      | Frontend package manager.                            |
 | Docker      | any      | For local ClickHouse via Compose.                    |

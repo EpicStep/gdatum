@@ -7,7 +7,6 @@ import (
 
 	"github.com/go-faster/errors"
 	"github.com/go-faster/jx"
-	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
 )
 
@@ -16,7 +15,6 @@ func encodeGetServerResponse(response GetServerRes, w http.ResponseWriter, span 
 	case *DetailedServer:
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
-		span.SetStatus(codes.Ok, http.StatusText(200))
 
 		e := new(jx.Encoder)
 		response.Encode(e)
@@ -28,7 +26,6 @@ func encodeGetServerResponse(response GetServerRes, w http.ResponseWriter, span 
 
 	case *GetServerNotFound:
 		w.WriteHeader(404)
-		span.SetStatus(codes.Error, http.StatusText(404))
 
 		return nil
 
@@ -40,7 +37,6 @@ func encodeGetServerResponse(response GetServerRes, w http.ResponseWriter, span 
 func encodeListMultiplayerSummariesResponse(response []MultiplayerSummary, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
-	span.SetStatus(codes.Ok, http.StatusText(200))
 
 	e := new(jx.Encoder)
 	e.ArrStart()
@@ -60,7 +56,6 @@ func encodeListServerStatisticsResponse(response ListServerStatisticsRes, w http
 	case *ListServerStatisticsOKApplicationJSON:
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
-		span.SetStatus(codes.Ok, http.StatusText(200))
 
 		e := new(jx.Encoder)
 		response.Encode(e)
@@ -72,7 +67,6 @@ func encodeListServerStatisticsResponse(response ListServerStatisticsRes, w http
 
 	case *ListServerStatisticsNotFound:
 		w.WriteHeader(404)
-		span.SetStatus(codes.Error, http.StatusText(404))
 
 		return nil
 
@@ -86,7 +80,6 @@ func encodeListServerSummariesResponse(response ListServerSummariesRes, w http.R
 	case *ListServerSummariesOKApplicationJSON:
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
-		span.SetStatus(codes.Ok, http.StatusText(200))
 
 		e := new(jx.Encoder)
 		response.Encode(e)
@@ -98,7 +91,6 @@ func encodeListServerSummariesResponse(response ListServerSummariesRes, w http.R
 
 	case *ListServerSummariesNotFound:
 		w.WriteHeader(404)
-		span.SetStatus(codes.Error, http.StatusText(404))
 
 		return nil
 
