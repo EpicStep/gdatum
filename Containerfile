@@ -1,6 +1,6 @@
 ARG IMG_TAG=nonroot
 
-FROM gcr.io/distroless/static-debian12:${IMG_TAG}
+FROM gcr.io/distroless/static-debian13:${IMG_TAG}
 
 ARG TARGETPLATFORM
 COPY --chown=nonroot:nonroot ${TARGETPLATFORM}/gdatum ./gdatum
