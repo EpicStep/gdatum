@@ -38,7 +38,7 @@ jobs:
           fail_ci_if_error: true
 
   web:
-    name: Web lint and typecheck
+    name: Web lint, typecheck and build
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -62,3 +62,5 @@ jobs:
         run: pnpm lint
       - name: Typecheck
         run: pnpm typecheck
+      - name: Build
+        run: pnpm build
