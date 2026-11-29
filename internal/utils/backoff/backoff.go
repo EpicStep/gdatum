@@ -3,7 +3,7 @@
 
 package backoff
 
-import "github.com/cenkalti/backoff/v5"
+import "github.com/cenkalti/backoff/v7"
 
 // EmptyReturnOperation is helper to call operation without return statement.
 func EmptyReturnOperation(operation func() error) backoff.Operation[int] {
