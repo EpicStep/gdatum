@@ -4,7 +4,7 @@ go 1.27
 
 require (
 	github.com/ClickHouse/clickhouse-go/v2 v2.50.0
-	github.com/cenkalti/backoff/v5 v5.0.3
+	github.com/cenkalti/backoff/v7 v7.0.3
 	github.com/go-faster/errors v0.8.0
 	github.com/go-faster/jx v1.2.0
 	github.com/go-ozzo/ozzo-validation/v4 v4.5.0
