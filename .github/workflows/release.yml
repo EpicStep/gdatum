@@ -1,34 +1,83 @@
 name: Release
+
+# Automatic: after the tests pass for a push to master, on the exact commit they tested;
+# the bump comes from the conventional commits since the latest tag (hack/create-next-tag.sh).
+# Manual: run it by hand to force a bump type.
 on:
+  workflow_run:
+    workflows: [Tests and Lint]
+    types: [completed]
+    branches: [master]
   workflow_dispatch:
     inputs:
       bumpType:
-        default: patch
+        default: auto
         type: choice
         options:
+          - auto
           - patch
           - minor
           - major
-        description: Select the version bump type for the release.
+        description: Select the version bump type for the release (auto derives it from the commits).
 
 permissions:
-  contents: write
-  checks: write
-  packages: write
-  id-token: write
-  attestations: write
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   pre-checks:
     name: Run Tests and Linter
+    if: github.event_name == 'workflow_dispatch'
     uses: ./.github/workflows/tests-and-lint.yml
-  release:
-    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+
+  tag:
     needs: [ pre-checks ]
+    if: >-
+      always() && (
+        (github.event_name == 'workflow_dispatch' && needs.pre-checks.result == 'success') ||
+        (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+      )
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
         with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+      - name: Setup Git
+        run: |
+          git config --global user.name "github-actions"
+          git config --global user.email "github-actions@github.com"
+      - name: Create next tag
+        id: tag
+        run: ./hack/create-next-tag.sh "${BUMP_TYPE}"
+        env:
+          BUMP_TYPE: ${{ inputs.bumpType || 'auto' }}
+
+  release:
+    needs: [ tag ]
+    if: needs.tag.outputs.tag != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.tag.outputs.tag }}
           fetch-depth: 0
       - name: Setup go
         uses: actions/setup-go@v7
@@ -52,19 +101,12 @@ jobs:
         uses: sigstore/cosign-installer@v4.1.2
       - name: Setup syft
         uses: anchore/sbom-action/download-syft@v0.24.3
-      - name: Setup Git
-        run: |
-          git config --global user.name "github-actions"
-          git config --global user.email "github-actions@github.com"
       - name: Login to ghcr
         uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Create next tag
-        run: |
-          ./hack/create-next-tag.sh ${{ github.event.inputs.bumpType }}
       - name: Release
         uses: goreleaser/goreleaser-action@v7
         with:

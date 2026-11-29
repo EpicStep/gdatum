@@ -1,0 +1,64 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "fix/feat commits cut a release (hack/create-next-tag.sh): Go modules, web packages, the Go toolchain and the runtime image end up in the release; CI and dev tooling (chore) do not",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigestsToSemver", "docker:pinDigests"],
+  "postUpdateOptions": ["gomodTidy", "gomodUpdateImportPaths"],
+  "automerge": true,
+  "automergeType": "pr",
+  "platformAutomerge": true,
+  "reviewers": ["EpicStep"],
+  "semanticCommits": "enabled",
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "description": "The binary is built with this Go: a new toolchain is a fix -> patch release",
+      "matchDatasources": ["golang-version"],
+      "semanticCommitType": "fix"
+    },
+    {
+      "description": "Apps follow new Go releases: bump the go directive (it is a minimum, so Renovate leaves it alone by default)",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["golang"],
+      "rangeStrategy": "bump"
+    },
+    {
+      "description": "Go patch releases reach the build through the toolchain/image anyway; raising the directive for them only breaks builds on an older pinned image",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["golang"],
+      "matchUpdateTypes": ["patch"],
+      "enabled": false
+    },
+    {
+      "description": "Supply-chain cooldown for images too. Docker Hub loses release dates for repos with >1000 tags (renovatebot/renovate#46925) and gcr.io reports none, so undated image updates pass through instead of being blocked forever",
+      "matchDatasources": ["docker"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "Image patch releases and rebuilds: one grouped update per week",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["patch", "digest"],
+      "groupName": "image patches",
+      "schedule": ["* 0-5 * * 1"]
+    },
+    {
+      "description": "Go modules, web packages and the runtime base image end up in the release: batch their non-major updates into one weekly PR, committed as fix -> at most one patch release a week",
+      "matchManagers": ["gomod", "npm", "dockerfile"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "app dependencies",
+      "schedule": ["* 0-5 * * 1"],
+      "semanticCommitType": "fix"
+    },
+    {
+      "description": "One PR per new Go release: the go directive, setup-go in CI and the golang build image move together",
+      "matchDepNames": ["go", "golang"],
+      "matchUpdateTypes": ["major", "minor"],
+      "groupName": "Go"
+    },
+    {
+      "description": "A released action version must never change its commit: ignore digest-only updates (a moved tag is a red flag)",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["digest"],
+      "enabled": false
+    }
+  ]
+}
