@@ -66,6 +66,11 @@
       "allowedVersions": "<10"
     },
     {
+      "description": "typescript-eslint (pulled in by eslint-config-next) supports TypeScript below 6.1 only and refuses to run on 7: hold typescript at 6 until it supports 7",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
+    },
+    {
       "description": "One PR per new Go release, as soon as it is out: the go directive, setup-go in CI and the golang build image move together",
       "matchDepNames": ["go", "golang"],
       "matchUpdateTypes": ["major", "minor"],
