@@ -2,7 +2,7 @@ name: Release
 
 # Automatic: after the tests pass for a push to master, on the exact commit they tested;
 # the bump comes from the conventional commits since the latest tag (hack/create-next-tag.sh).
-# Manual: run it by hand to force a bump type.
+# Manual: run it by hand to force a bump type, or to publish an existing tag that has no release yet.
 on:
   workflow_run:
     workflows: [Tests and Lint]
@@ -19,6 +19,11 @@ on:
           - minor
           - major
         description: Select the version bump type for the release (auto derives it from the commits).
+      tag:
+        default: ''
+        type: string
+        required: false
+        description: Publish this existing tag (e.g. v0.2.3) instead of cutting a new one.
 
 permissions:
   contents: read
@@ -60,13 +65,22 @@ jobs:
           git config --global user.email "github-actions@github.com"
       - name: Create next tag
         id: tag
-        run: ./hack/create-next-tag.sh "${BUMP_TYPE}"
+        run: |
+          if [ -n "${EXISTING_TAG}" ]; then
+            git rev-parse -q --verify "refs/tags/${EXISTING_TAG}" >/dev/null || { echo "::error::Tag ${EXISTING_TAG} does not exist"; exit 1; }
+            echo "Publishing existing tag ${EXISTING_TAG}"
+            echo "tag=${EXISTING_TAG}" >> "${GITHUB_OUTPUT}"
+          else
+            ./hack/create-next-tag.sh "${BUMP_TYPE}"
+          fi
         env:
           BUMP_TYPE: ${{ inputs.bumpType || 'auto' }}
+          EXISTING_TAG: ${{ inputs.tag }}
 
   release:
     needs: [ tag ]
-    if: needs.tag.outputs.tag != ''
+    # Without a status function GitHub adds success(), which also looks at the skipped pre-checks and skips this job.
+    if: ${{ !cancelled() && needs.tag.result == 'success' && needs.tag.outputs.tag != '' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
