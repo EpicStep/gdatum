@@ -61,6 +61,11 @@
       "schedule": ["* 0-5 * * 1"]
     },
     {
+      "description": "The plugins eslint-config-next brings in (import, react, jsx-a11y) support eslint up to 9 only: hold eslint at 9 until they support 10",
+      "matchPackageNames": ["eslint", "@eslint/js"],
+      "allowedVersions": "<10"
+    },
+    {
       "description": "One PR per new Go release, as soon as it is out: the go directive, setup-go in CI and the golang build image move together",
       "matchDepNames": ["go", "golang"],
       "matchUpdateTypes": ["major", "minor"],
