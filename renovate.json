@@ -54,10 +54,18 @@
       "semanticCommitType": "fix"
     },
     {
-      "description": "One PR per new Go release: the go directive, setup-go in CI and the golang build image move together",
+      "description": "CI tooling (GitHub Actions, linters in the Makefile): batch minor and patch updates into one weekly PR instead of one per action",
+      "matchManagers": ["github-actions", "custom.regex"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "CI tooling",
+      "schedule": ["* 0-5 * * 1"]
+    },
+    {
+      "description": "One PR per new Go release, as soon as it is out: the go directive, setup-go in CI and the golang build image move together",
       "matchDepNames": ["go", "golang"],
       "matchUpdateTypes": ["major", "minor"],
-      "groupName": "Go"
+      "groupName": "Go",
+      "schedule": ["at any time"]
     },
     {
       "description": "golangci-lint, its action and the Makefile pin move together: each action major supports only certain golangci-lint majors",
