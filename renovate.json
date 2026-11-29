@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "fix/feat commits cut a release (hack/create-next-tag.sh): Go modules, web packages, the Go toolchain and the runtime image end up in the release; CI and dev tooling (chore) do not",
-  "extends": ["config:recommended", "helpers:pinGitHubActionDigestsToSemver", "docker:pinDigests"],
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigestsToSemver", "docker:pinDigests", "customManagers:makefileVersions"],
   "postUpdateOptions": ["gomodTidy", "gomodUpdateImportPaths"],
   "automerge": true,
   "automergeType": "pr",
