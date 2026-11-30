@@ -1,6 +1,6 @@
 services:
   clickhouse:
-    image: clickhouse/clickhouse-server:26.7@sha256:503d89887bcc767ad3f00864259f57a6ee842c3ebedc53a62889f5ed6cdc1360
+    image: clickhouse/clickhouse-server:26.11@sha256:32c69c954eaaf66b5a37522f9883b918131f126209caa913af97b81f705d2da9
     container_name: clickhouse
     ports:
       - "8123:8123"
