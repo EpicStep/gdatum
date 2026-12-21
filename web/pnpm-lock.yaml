@@ -12,8 +12,8 @@ importers:
         specifier: ^5.100.11
         version: 5.108.8(@types/react@19.3.4)(react@19.3.1)
       '@vega-ui/icons':
-        specifier: ^2.4.0
-        version: 2.5.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^3.0.0
+        version: 3.1.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@vega-ui/react':
         specifier: ^2.4.0
         version: 2.5.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -825,6 +825,12 @@ packages:
 
   '@vega-ui/icons@2.5.0':
     resolution: {integrity: sha512-o8cxo2xIFW+uW1PxYlXP3RWpGtfmeQ16A+B0xq7rvJ4+OOdue0n2Gy5FNawcZCBVVDH3RvZm07ICUesUK6xmRw==}
+    peerDependencies:
+      react: ^19.0.0
+      react-dom: ^19.0.0
+
+  '@vega-ui/icons@3.1.0':
+    resolution: {integrity: sha512-ceZr4hsI3CEMX5JG8HACPk/8f9sxGLLyU2liKRbBoLEbtWfv8OsxfflaD5fVAB5LpKhyhrGjLoz0y0e6L0djHw==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -2847,6 +2853,14 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
 
   '@vega-ui/icons@2.5.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      lucide-react: 1.83.0(@types/react@19.3.4)(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+    transitivePeerDependencies:
+      - '@types/react'
+
+  '@vega-ui/icons@3.1.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       lucide-react: 1.83.0(@types/react@19.3.4)(react@19.3.1)
       react: 19.3.1
