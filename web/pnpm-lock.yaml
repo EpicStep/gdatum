@@ -18,8 +18,8 @@ importers:
         specifier: ^2.4.0
         version: 2.5.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@vega-ui/theme-core':
-        specifier: ^2.4.0
-        version: 2.5.0
+        specifier: ^3.0.0
+        version: 3.1.0
       next:
         specifier: ^16.2.6
         version: 16.5.3(@babel/core@7.29.0(supports-color@10.2.2))(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -846,11 +846,8 @@ packages:
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  '@vega-ui/theme-core@2.5.0':
-    resolution: {integrity: sha512-9H+OH1LGCvOu7SvgeP/Q9fal+6PzvCxATQzg+1+hlYNI9xretxf/YuUy9hGKU7suI1RpxV9j0+UbL8nkm9yacQ==}
-
-  '@vega-ui/tokens-core@2.5.0':
-    resolution: {integrity: sha512-oy207+zZu4q+4dF7iw394aVcp59eXUrWowacI5W8oHjGusjvwlzX2AOiKBR57xCOM6mWa0pS+vK0lAqBsl+MAQ==}
+  '@vega-ui/theme-core@3.1.0':
+    resolution: {integrity: sha512-bj4h7tBermu4UpO2eVV5KiTlAP6PNfYb2YdTO8nWuXfDx07t7f6zmGrTCUwgqkbelqxKEFN+Abi9XJ3wmZZYug==}
 
   '@vega-ui/utils@2.5.0':
     resolution: {integrity: sha512-F1KMsZLLxyhczwGKXm/29VqKT8nDf/VKLsXxyz7LSTl8UchL/cXyFvXfdYyUw/99R03pb/sEEkmCC//Y7gIFzA==}
@@ -2890,11 +2887,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
 
-  '@vega-ui/theme-core@2.5.0':
-    dependencies:
-      '@vega-ui/tokens-core': 2.5.0
-
-  '@vega-ui/tokens-core@2.5.0': {}
+  '@vega-ui/theme-core@3.1.0': {}
 
   '@vega-ui/utils@2.5.0': {}
 

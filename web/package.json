@@ -16,7 +16,7 @@
     "@tanstack/react-query": "^5.100.11",
     "@vega-ui/icons": "^3.0.0",
     "@vega-ui/react": "^2.4.0",
-    "@vega-ui/theme-core": "^2.4.0",
+    "@vega-ui/theme-core": "^3.0.0",
     "next": "^16.2.6",
     "openapi-fetch": "^0.17.0",
     "react": "^19.2.6",
