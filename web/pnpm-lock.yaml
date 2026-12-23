@@ -15,8 +15,8 @@ importers:
         specifier: ^3.0.0
         version: 3.1.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@vega-ui/react':
-        specifier: ^2.4.0
-        version: 2.5.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^3.0.0
+        version: 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@vega-ui/theme-core':
         specifier: ^3.0.0
         version: 3.1.0
@@ -188,27 +188,6 @@ packages:
   '@eslint/plugin-kit@0.4.1':
     resolution: {integrity: sha512-43/qtrDUokr7LJqoF2c3+RInu/t4zfrpYdoSDfYyhg52rwLV6TnOvdG4fXm7IkSB3wErkcmJS9iEhjVtOSEjjA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
-
-  '@floating-ui/core@1.7.5':
-    resolution: {integrity: sha512-1Ih4WTWyw0+lKyFMcBHGbb5U5FtuHJuujoyyr5zTaWS5EYMeT6Jb2AuDeftsCsEuchO+mM2ij5+q9crhydzLhQ==}
-
-  '@floating-ui/dom@1.7.6':
-    resolution: {integrity: sha512-9gZSAI5XM36880PPMm//9dfiEngYoC6Am2izES1FF406YFsjvyBMmeJ2g4SAju3xWwtuynNRFL2s9hgxpLI5SQ==}
-
-  '@floating-ui/react-dom@2.1.8':
-    resolution: {integrity: sha512-cC52bHwM/n/CxS87FH0yWdngEZrjdtLW/qVruo68qg+prK7ZQ4YGdut2GyDVpoGeAYe/h899rVeOVm6Oi40k2A==}
-    peerDependencies:
-      react: '>=16.8.0'
-      react-dom: '>=16.8.0'
-
-  '@floating-ui/react@0.27.19':
-    resolution: {integrity: sha512-31B8h5mm8YxotlE7/AU/PhNAl8eWxAmjL/v2QOxroDNkTFLk3Uu82u63N3b6TXa4EGJeeZLVcd/9AlNlVqzeog==}
-    peerDependencies:
-      react: '>=17.0.0'
-      react-dom: '>=17.0.0'
-
-  '@floating-ui/utils@0.2.11':
-    resolution: {integrity: sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -410,28 +389,6 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
-
-  '@maskito/core@3.11.1':
-    resolution: {integrity: sha512-zN5k/BiZXblo8mEFhsGnnXBCqKMkjEGArorOOcpB1/ymZyqF12Dk6IipEsSE6abMnWw4YF2tukzfq73BFZKz8A==}
-
-  '@maskito/kit@3.11.1':
-    resolution: {integrity: sha512-KOBUqxRz383xJWCoe+Emwxv2oAzUrZobIN+Gntmi5Py2S10XbqYnGX/6W7QHN8CUK2Nx11d3HsxbEQaq5Hinjg==}
-    peerDependencies:
-      '@maskito/core': ^3.11.1
-
-  '@maskito/phone@3.11.1':
-    resolution: {integrity: sha512-ptNDPIZQs/v598qydBa9cnvoCE8+k2Sv07kKKVx3vG0V40DQnIlEL+LYKrJJbMIiPOB6CH90hB9eaA9KKReZ6w==}
-    peerDependencies:
-      '@maskito/core': ^3.11.1
-      '@maskito/kit': ^3.11.1
-      libphonenumber-js: '>=1.0.0'
-
-  '@maskito/react@3.11.1':
-    resolution: {integrity: sha512-Euqlm2mafBs1h9SPME0UEm8S/7CY1WwGusZSLScQoHx1dNCU+XVZl9cTDhnNI2/Ly+CnmcG/plgsGoeprabBHQ==}
-    peerDependencies:
-      '@maskito/core': ^3.11.1
-      react: '>=16.8'
-      react-dom: '>=16.8'
 
   '@napi-rs/wasm-runtime@1.1.4':
     resolution: {integrity: sha512-3NQNNgA1YSlJb/kMH1ildASP9HW7/7kYnRI2szWJaofaS1hWmbGI4H+d3+22aGzXXN9IJ+n+GiFVcGipJP18ow==}
@@ -817,17 +774,17 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@vega-ui/hooks@2.5.0':
-    resolution: {integrity: sha512-ntk8hWYH4w7Xr99abeIjCu5EDGQn8nFahNTC2Itse+iJhYqiGwiwlg5woiiaOG6qTipKgAFJlM8FI80kNKygVg==}
+  '@vega-ui/core@3.1.0':
+    resolution: {integrity: sha512-7hZfY3/sFU5BWmmdtqBZ+vtxQLnXgi9f5LJ33wWIiVubgSrwjOnHN9rHmg7JMSOoq4lf1DO1xQz7P2dXVAraRQ==}
+
+  '@vega-ui/hooks@3.1.0':
+    resolution: {integrity: sha512-82kCb9A+stgASZ79zijELSYTDoGGIzTdOtErtcn16Ch4EnscPKAfuuUWxb3e0bG+wMrqsHzKPhq1ji9YuHD4fg==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  '@vega-ui/icons@2.5.0':
-    resolution: {integrity: sha512-o8cxo2xIFW+uW1PxYlXP3RWpGtfmeQ16A+B0xq7rvJ4+OOdue0n2Gy5FNawcZCBVVDH3RvZm07ICUesUK6xmRw==}
-    peerDependencies:
-      react: ^19.0.0
-      react-dom: ^19.0.0
+  '@vega-ui/i18n@3.1.0':
+    resolution: {integrity: sha512-hfuw14XKHF2mnHBhoCG66Kd8uhOmnAPnJE2WS1vlqAv8cPOshWI1r7XPjcISCll9Rn2CMe03fbDTqD317vRfgw==}
 
   '@vega-ui/icons@3.1.0':
     resolution: {integrity: sha512-ceZr4hsI3CEMX5JG8HACPk/8f9sxGLLyU2liKRbBoLEbtWfv8OsxfflaD5fVAB5LpKhyhrGjLoz0y0e6L0djHw==}
@@ -835,13 +792,8 @@ packages:
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  '@vega-ui/react-context@2.5.0':
-    resolution: {integrity: sha512-y3U5pFyJWdz3PUY6csn3BEsIo0dz23O8rhk3cZRGyYpLjj5jDNzIGCMMtBmO9yM1c6wxM+mFPsnJP0HgMG3uBg==}
-    peerDependencies:
-      react: ^19.0.0
-
-  '@vega-ui/react@2.5.0':
-    resolution: {integrity: sha512-SmWGFEs9px+2qcysbTaVFmZ0zi/jgG8ZDDxpG5n/RU9OGzhJUT+BCh2B8tf10v2B/cb68nEtvKszwa6MoiBRAg==}
+  '@vega-ui/react@3.1.0':
+    resolution: {integrity: sha512-zIVXq4JlsT2rHICRiMkeyxJ/qWrY96QlIS0aADOwfJmcXsW4jfk22B2Z9hu5IIJDnw1IJQzEIvzyUvCqN7WJ1g==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -849,8 +801,11 @@ packages:
   '@vega-ui/theme-core@3.1.0':
     resolution: {integrity: sha512-bj4h7tBermu4UpO2eVV5KiTlAP6PNfYb2YdTO8nWuXfDx07t7f6zmGrTCUwgqkbelqxKEFN+Abi9XJ3wmZZYug==}
 
-  '@vega-ui/utils@2.5.0':
-    resolution: {integrity: sha512-F1KMsZLLxyhczwGKXm/29VqKT8nDf/VKLsXxyz7LSTl8UchL/cXyFvXfdYyUw/99R03pb/sEEkmCC//Y7gIFzA==}
+  '@vega-ui/utils@3.1.0':
+    resolution: {integrity: sha512-bteRVWwOCWuG2JpmSrlDuvUlx+qEZJbqSWtGzWAU3R5fYwLPlHtRsaeR/KuXfhJLTmvQHA0nhtI647BHMBpMxA==}
+
+  '@vega-ui/widgets@3.1.0':
+    resolution: {integrity: sha512-iBQKanH7cy/QVD2H6TewrZfHH4j9tS/7Fzvnul+rbJyPIH1aBb+s0yYiU1Gg+3csz2g7LAALNltMRaYM+Atzlg==}
 
   acorn-jsx@5.3.2:
     resolution: {integrity: sha512-rq9s+JNhf0IChjtDXxllJ7g41oZk5SlXtp0LHwyA5cejwn7vKmKp4pPri6YEePv2PU65sAsegbXtIinmDFDXgQ==}
@@ -1064,9 +1019,6 @@ packages:
   detect-libc@2.1.2:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
-
-  detect-node-es@1.1.0:
-    resolution: {integrity: sha512-ypdmJU/TbBby2Dxibuv7ZLW3Bs1QEmM7nHjEANfohJLvE0XVujisn1qPJcZxg+qDucsr+bP6fLD1rPS3AhJ7EQ==}
 
   doctrine@2.1.0:
     resolution: {integrity: sha512-35mSku4ZXK0vfCuHEDAwt55dg2jNajHZ1odvF+8SSr82EsZY4QmXfuWso8oEd8zRhVObSN18aM0CjSdoBX7zIw==}
@@ -1312,10 +1264,6 @@ packages:
   get-intrinsic@1.3.0:
     resolution: {integrity: sha512-9fSjSaos/fRIVIp+xSJlE6lfwhES7LNtKaCBIamHsjr2na1BiABJPo0mOjjz8GJDURarmCPGqaiVg5mfjb98CQ==}
     engines: {node: '>= 0.4'}
-
-  get-nonce@1.0.1:
-    resolution: {integrity: sha512-FJhYRoDaiatfEkUK8HKlicmu/3SGFD51q3itKDGoSTysQJBnfOcxU5GxnhE1E6soB76MbT0MBtnKJuXyAx+96Q==}
-    engines: {node: '>=6'}
 
   get-proto@1.0.1:
     resolution: {integrity: sha512-sTSfBjoXBp89JvIKIefqw7U2CCebsc74kiY6awiGogKtoSGbgjYE/G/+l9sF3MWFPNc9IcoOC4ODfKHfxFmp0g==}
@@ -1809,36 +1757,6 @@ packages:
   react-is@16.13.1:
     resolution: {integrity: sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==}
 
-  react-remove-scroll-bar@2.3.8:
-    resolution: {integrity: sha512-9r+yi9+mgU33AKcj6IbT9oRCO78WriSj6t/cF8DWBZJ9aOGPOTEDvdUDz1FwKim7QXWwmHqtdHnRJfhAxEG46Q==}
-    engines: {node: '>=10'}
-    peerDependencies:
-      '@types/react': '*'
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-
-  react-remove-scroll@2.7.2:
-    resolution: {integrity: sha512-Iqb9NjCCTt6Hf+vOdNIZGdTiH1QSqr27H/Ek9sv/a97gfueI/5h1s3yRi1nngzMUaOOToin5dI1dXKdXiF+u0Q==}
-    engines: {node: '>=10'}
-    peerDependencies:
-      '@types/react': '*'
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-
-  react-style-singleton@2.2.3:
-    resolution: {integrity: sha512-b6jSvxvVnyptAiLjbkWLE/lOnR4lfTtDAl+eUC7RZy+QQWc6wRzIV2CE6xBuMmDxc2qIihtDCZD5NPOFl7fRBQ==}
-    engines: {node: '>=10'}
-    peerDependencies:
-      '@types/react': '*'
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-
   react@19.3.1:
     resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
     engines: {node: '>=0.10.0'}
@@ -2010,9 +1928,6 @@ packages:
     resolution: {integrity: sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==}
     engines: {node: '>= 0.4'}
 
-  tabbable@6.4.0:
-    resolution: {integrity: sha512-05PUHKSNE8ou2dwIxTngl4EzcnsCDZGJ/iCLtDflR/SHB/ny14rXc+qU5P4mG9JkusiV7EivzY9Mhm55AzAvCg==}
-
   tinyglobby@0.2.16:
     resolution: {integrity: sha512-pn99VhoACYR8nFHhxqix+uvsbXineAasWm5ojXoN8xEwK5Kd3/TrhNn1wByuD52UxWRLy8pu+kRMniEi6Eq9Zg==}
     engines: {node: '>=12.0.0'}
@@ -2090,26 +2005,6 @@ packages:
 
   uri-js@4.4.1:
     resolution: {integrity: sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==}
-
-  use-callback-ref@1.3.3:
-    resolution: {integrity: sha512-jQL3lRnocaFtu3V00JToYz/4QkNWswxijDaCVNZRiRTO3HQDLsdu1ZtmIUvV4yPp+rvWm5j0y0TG/S61cuijTg==}
-    engines: {node: '>=10'}
-    peerDependencies:
-      '@types/react': '*'
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-
-  use-sidecar@1.1.3:
-    resolution: {integrity: sha512-Fedw0aZvkhynoPYlA5WXrMCAMm+nSWdZt6lzJQ7Ok8S6Q+VsHmHpRWndVRJ8Be0ZbkfPc5LRYH+5XrzXcEeLRQ==}
-    engines: {node: '>=10'}
-    peerDependencies:
-      '@types/react': '*'
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
 
   which-boxed-primitive@1.1.1:
     resolution: {integrity: sha512-TbX3mj8n0odCBFVlY8AxkqcHASw3L60jIuF8jFP78az3C2YhmGvqbHBpAjTRH2/xqYunrJ9g1jSyjCjpoWzIAA==}
@@ -2328,31 +2223,6 @@ snapshots:
       '@eslint/core': 0.17.0
       levn: 0.4.1
 
-  '@floating-ui/core@1.7.5':
-    dependencies:
-      '@floating-ui/utils': 0.2.11
-
-  '@floating-ui/dom@1.7.6':
-    dependencies:
-      '@floating-ui/core': 1.7.5
-      '@floating-ui/utils': 0.2.11
-
-  '@floating-ui/react-dom@2.1.8(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@floating-ui/dom': 1.7.6
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-
-  '@floating-ui/react@0.27.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@floating-ui/react-dom': 2.1.8(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@floating-ui/utils': 0.2.11
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-      tabbable: 6.4.0
-
-  '@floating-ui/utils@0.2.11': {}
-
   '@humanfs/core@0.19.2':
     dependencies:
       '@humanfs/types': 0.15.0
@@ -2495,24 +2365,6 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
-
-  '@maskito/core@3.11.1': {}
-
-  '@maskito/kit@3.11.1(@maskito/core@3.11.1)':
-    dependencies:
-      '@maskito/core': 3.11.1
-
-  '@maskito/phone@3.11.1(@maskito/core@3.11.1)(@maskito/kit@3.11.1(@maskito/core@3.11.1))(libphonenumber-js@1.13.2)':
-    dependencies:
-      '@maskito/core': 3.11.1
-      '@maskito/kit': 3.11.1(@maskito/core@3.11.1)
-      libphonenumber-js: 1.13.2
-
-  '@maskito/react@3.11.1(@maskito/core@3.11.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@maskito/core': 3.11.1
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
 
   '@napi-rs/wasm-runtime@1.1.4(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)':
     dependencies:
@@ -2843,19 +2695,17 @@ snapshots:
   '@unrs/resolver-binding-win32-x64-msvc@1.12.2':
     optional: true
 
-  '@vega-ui/hooks@2.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@vega-ui/core@3.1.0': {}
+
+  '@vega-ui/hooks@3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@vega-ui/utils': 2.5.0
+      '@vega-ui/utils': 3.1.0
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@vega-ui/icons@2.5.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@vega-ui/i18n@3.1.0':
     dependencies:
-      lucide-react: 1.83.0(@types/react@19.3.4)(react@19.3.1)
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-    transitivePeerDependencies:
-      - '@types/react'
+      libphonenumber-js: 1.13.2
 
   '@vega-ui/icons@3.1.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -2865,31 +2715,27 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
 
-  '@vega-ui/react-context@2.5.0(react@19.3.1)':
+  '@vega-ui/react@3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      react: 19.3.1
-
-  '@vega-ui/react@2.5.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@floating-ui/react': 0.27.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@maskito/core': 3.11.1
-      '@maskito/kit': 3.11.1(@maskito/core@3.11.1)
-      '@maskito/phone': 3.11.1(@maskito/core@3.11.1)(@maskito/kit@3.11.1(@maskito/core@3.11.1))(libphonenumber-js@1.13.2)
-      '@maskito/react': 3.11.1(@maskito/core@3.11.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@vega-ui/hooks': 2.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@vega-ui/icons': 2.5.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@vega-ui/react-context': 2.5.0(react@19.3.1)
-      '@vega-ui/utils': 2.5.0
-      libphonenumber-js: 1.13.2
+      '@vega-ui/core': 3.1.0
+      '@vega-ui/hooks': 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@vega-ui/i18n': 3.1.0
+      '@vega-ui/utils': 3.1.0
+      '@vega-ui/widgets': 3.1.0
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      react-remove-scroll: 2.7.2(@types/react@19.3.4)(react@19.3.1)
-    transitivePeerDependencies:
-      - '@types/react'
 
   '@vega-ui/theme-core@3.1.0': {}
 
-  '@vega-ui/utils@2.5.0': {}
+  '@vega-ui/utils@3.1.0':
+    dependencies:
+      '@vega-ui/i18n': 3.1.0
+
+  '@vega-ui/widgets@3.1.0':
+    dependencies:
+      '@vega-ui/core': 3.1.0
+      '@vega-ui/i18n': 3.1.0
+      '@vega-ui/utils': 3.1.0
 
   acorn-jsx@5.3.2(acorn@8.16.0):
     dependencies:
@@ -3123,8 +2969,6 @@ snapshots:
       object-keys: 1.1.1
 
   detect-libc@2.1.2: {}
-
-  detect-node-es@1.1.0: {}
 
   doctrine@2.1.0:
     dependencies:
@@ -3525,8 +3369,6 @@ snapshots:
       has-symbols: 1.1.0
       hasown: 2.0.3
       math-intrinsics: 1.1.0
-
-  get-nonce@1.0.1: {}
 
   get-proto@1.0.1:
     dependencies:
@@ -4015,33 +3857,6 @@ snapshots:
 
   react-is@16.13.1: {}
 
-  react-remove-scroll-bar@2.3.8(@types/react@19.3.4)(react@19.3.1):
-    dependencies:
-      react: 19.3.1
-      react-style-singleton: 2.2.3(@types/react@19.3.4)(react@19.3.1)
-      tslib: 2.8.1
-    optionalDependencies:
-      '@types/react': 19.3.4
-
-  react-remove-scroll@2.7.2(@types/react@19.3.4)(react@19.3.1):
-    dependencies:
-      react: 19.3.1
-      react-remove-scroll-bar: 2.3.8(@types/react@19.3.4)(react@19.3.1)
-      react-style-singleton: 2.2.3(@types/react@19.3.4)(react@19.3.1)
-      tslib: 2.8.1
-      use-callback-ref: 1.3.3(@types/react@19.3.4)(react@19.3.1)
-      use-sidecar: 1.1.3(@types/react@19.3.4)(react@19.3.1)
-    optionalDependencies:
-      '@types/react': 19.3.4
-
-  react-style-singleton@2.2.3(@types/react@19.3.4)(react@19.3.1):
-    dependencies:
-      get-nonce: 1.0.1
-      react: 19.3.1
-      tslib: 2.8.1
-    optionalDependencies:
-      '@types/react': 19.3.4
-
   react@19.3.1: {}
 
   reflect.getprototypeof@1.0.10:
@@ -4277,8 +4092,6 @@ snapshots:
 
   supports-preserve-symlinks-flag@1.0.0: {}
 
-  tabbable@6.4.0: {}
-
   tinyglobby@0.2.16:
     dependencies:
       fdir: 6.5.0(picomatch@4.0.4)
@@ -4299,7 +4112,8 @@ snapshots:
       minimist: 1.2.8
       strip-bom: 3.0.0
 
-  tslib@2.8.1: {}
+  tslib@2.8.1:
+    optional: true
 
   type-check@0.4.0:
     dependencies:
@@ -4402,21 +4216,6 @@ snapshots:
   uri-js@4.4.1:
     dependencies:
       punycode: 2.3.1
-
-  use-callback-ref@1.3.3(@types/react@19.3.4)(react@19.3.1):
-    dependencies:
-      react: 19.3.1
-      tslib: 2.8.1
-    optionalDependencies:
-      '@types/react': 19.3.4
-
-  use-sidecar@1.1.3(@types/react@19.3.4)(react@19.3.1):
-    dependencies:
-      detect-node-es: 1.1.0
-      react: 19.3.1
-      tslib: 2.8.1
-    optionalDependencies:
-      '@types/react': 19.3.4
 
   which-boxed-primitive@1.1.1:
     dependencies:
